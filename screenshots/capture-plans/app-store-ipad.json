@@ -1,0 +1,75 @@
+{
+  "version": 2,
+  "platform": "ios",
+  "scrollDirection": "page",
+  "screenshotScenario": "app-store",
+  "screenshotPrompts": [
+    {
+      "label": "IpadExplorar",
+      "screenDescription": "Explorar: mapa 3D com lago perto do gato, card do Lago das Nuvens com botão Pescar, sem card de localização",
+      "requiredLabels": [
+        "Scope Reticle",
+        "Volume High",
+        "Lago das Nuvens",
+        "Pescar"
+      ],
+      "prompt": "IpadExplorar",
+      "screenshotTarget": "explore"
+    },
+    {
+      "label": "IpadPeixe",
+      "screenDescription": "IpadPeixe: Scope Reticle, Volume High, Dourado Real, Usa uma coroa que ele mesmo achou no fundo do lago. Só desfila no pôr do sol., Pescado no Lago das Nuvens · Manhã · Céu limpo, OK",
+      "requiredLabels": [
+        "Scope Reticle",
+        "Volume High",
+        "Dourado Real",
+        "Usa uma coroa que ele mesmo achou no fundo do lago. Só desfila no pôr do sol.",
+        "OK"
+      ],
+      "prompt": "IpadPeixe",
+      "screenshotTarget": "catch"
+    },
+    {
+      "label": "IpadColecao",
+      "screenDescription": "IpadColecao: Meu Aquário, Todos, Manhã, Tarde, Pôr do sol, Noite",
+      "requiredLabels": [
+        "Meu Aquário",
+        "Todos",
+        "Manhã",
+        "Tarde",
+        "Pôr do sol",
+        "Noite"
+      ],
+      "prompt": "IpadColecao",
+      "screenshotTarget": "aquarium"
+    },
+    {
+      "label": "IpadLoja",
+      "screenDescription": "IpadLoja: Loja, Varas, Linhas, Iscas, Chances de cada raridade, Vara de Bambu",
+      "requiredLabels": [
+        "Loja",
+        "Varas",
+        "Linhas",
+        "Iscas",
+        "Chances de cada raridade",
+        "Vara de Bambu"
+      ],
+      "prompt": "IpadLoja",
+      "screenshotTarget": "shop"
+    },
+    {
+      "label": "IpadMissoes",
+      "screenDescription": "IpadMissoes: Missões, Placar e conquistas, Madrugador, Sunrise, Gift, Resgatar prêmio",
+      "requiredLabels": [
+        "Missões",
+        "Placar e conquistas",
+        "Madrugador",
+        "Sunrise",
+        "Gift",
+        "Resgatar prêmio"
+      ],
+      "prompt": "IpadMissoes",
+      "screenshotTarget": "missions"
+    }
+  ]
+}

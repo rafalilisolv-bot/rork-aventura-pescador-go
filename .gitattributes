@@ -1,0 +1,9 @@
+ios-gato-pescador/GatoPescador/Resources/tema.wav filter=lfs diff=lfs merge=lfs -text
+ios-gato-pescador/GatoPescador/Resources/blue_cat_fisherman-anim-idle-3.usdz filter=lfs diff=lfs merge=lfs -text
+ios-gato-pescador/GatoPescador/Resources/blue_cat_fisherman-anim-victory-cheer.usdz filter=lfs diff=lfs merge=lfs -text
+ios-gato-pescador/GatoPescador/Resources/blue_cat_fisherman.usdz filter=lfs diff=lfs merge=lfs -text
+ios-gato-pescador/GatoPescador/Resources/crystal_emperor_fish.usdz filter=lfs diff=lfs merge=lfs -text
+ios-gato-pescador/GatoPescador/Resources/musical_orange_fish.usdz filter=lfs diff=lfs merge=lfs -text
+ios-gato-pescador/GatoPescador/Resources/purple_dragonfish.usdz filter=lfs diff=lfs merge=lfs -text
+ios-gato-pescador/GatoPescador/Resources/rainbow_fish.usdz filter=lfs diff=lfs merge=lfs -text
+ios-gato-pescador/GatoPescador/Resources/blue_cat_fisherman-anim-big-wave-hello.usdz filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "platform": "ios",
+  "scrollDirection": "page",
+  "screenshotScenario": "app-store",
+  "screenshotPrompts": [
+    {
+      "label": "Explorar",
+      "screenDescription": "Explorar: mapa 3D com lago perto do gato, card do Lago das Nuvens com botão Pescar, sem card de localização",
+      "requiredLabels": [
+        "Scope Reticle",
+        "Volume High",
+        "Explorar",
+        "Lago das Nuvens",
+        "Pescar"
+      ],
+      "prompt": "Explorar",
+      "screenshotTarget": "explore"
+    },
+    {
+      "label": "Peixe",
+      "screenDescription": "Peixe: NOVO!, Épico, Scope Reticle, Volume High, Dourado Real, Usa uma coroa que ele mesmo achou no fundo do lago. Só desfila no pôr do sol.",
+      "requiredLabels": [
+        "NOVO!",
+        "Épico",
+        "Scope Reticle",
+        "Volume High",
+        "Dourado Real",
+        "Usa uma coroa que ele mesmo achou no fundo do lago. Só desfila no pôr do sol."
+      ],
+      "prompt": "Peixe",
+      "screenshotTarget": "catch"
+    },
+    {
+      "label": "Colecao",
+      "screenDescription": "Colecao: Meu Aquário, Todos, Manhã, Tarde, Pôr do sol, Peixinho Pêssego",
+      "requiredLabels": [
+        "Meu Aquário",
+        "Todos",
+        "Manhã",
+        "Tarde",
+        "Pôr do sol",
+        "Peixinho Pêssego"
+      ],
+      "prompt": "Colecao",
+      "screenshotTarget": "aquarium"
+    },
+    {
+      "label": "Loja",
+      "screenDescription": "Loja: Loja, Varas, Linhas, Iscas, Chances de cada raridade, Vara de Bambu",
+      "requiredLabels": [
+        "Loja",
+        "Varas",
+        "Linhas",
+        "Iscas",
+        "Chances de cada raridade",
+        "Vara de Bambu"
+      ],
+      "prompt": "Loja",
+      "screenshotTarget": "shop"
+    },
+    {
+      "label": "LojaCapitao",
+      "screenDescription": "LojaCapitao: Vara de Fibra, Flash, Leve e rápida, atrai um pouco mais os raros., Vara Dourada, Sparkle, Chama raros e rende mais moedas, mas o brilho assusta: alguns fogem.",
+      "requiredLabels": [
+        "Vara de Fibra",
+        "Flash",
+        "Leve e rápida, atrai um pouco mais os raros.",
+        "Vara Dourada",
+        "Sparkle",
+        "Chama raros e rende mais moedas, mas o brilho assusta: alguns fogem."
+      ],
+      "prompt": "LojaCapitao",
+      "setup": [
+        {
+          "action": "scroll",
+          "direction": "down"
+        }
+      ]
+    },
+    {
+      "label": "Missoes",
+      "screenDescription": "Missoes: Missões, Placar e conquistas, Madrugador, Sunrise, Gift, Resgatar prêmio",
+      "requiredLabels": [
+        "Missões",
+        "Placar e conquistas",
+        "Madrugador",
+        "Sunrise",
+        "Gift",
+        "Resgatar prêmio"
+      ],
+      "prompt": "Missoes",
+      "screenshotTarget": "missions"
+    }
+  ]
+}
