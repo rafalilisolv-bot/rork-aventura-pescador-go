@@ -35,9 +35,29 @@ struct CommunityView: View {
     @State private var account = false
     @State private var open: String?
 
+    @AppStorage("guest") private var guest = false
+
     private var demo: Bool { RorkScreenshotMode.scenario == "app-store" }
 
     var body: some View {
+        if auth.user == nil && !demo { signInPrompt } else { feed }
+    }
+
+    private var signInPrompt: some View {
+        NavigationStack {
+            ContentUnavailableView {
+                Label("Entre para participar", systemImage: "bubble.left.and.bubble.right.fill")
+            } description: {
+                Text("A Comunidade e o progresso na nuvem precisam de uma conta. Se ela já tiver um progresso salvo, ele substitui o deste aparelho.")
+            } actions: {
+                Button("Entrar ou criar conta") { guest = false }.buttonStyle(InkButtonStyle())
+            }
+            .background(Theme.cream.ignoresSafeArea())
+            .navigationTitle("Comunidade")
+        }
+    }
+
+    private var feed: some View {
         NavigationStack {
             ScrollView {
                 LazyVStack(spacing: 12) {

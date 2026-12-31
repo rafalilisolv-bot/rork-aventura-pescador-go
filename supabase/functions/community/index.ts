@@ -5,6 +5,8 @@ import { createRemoteJWKSet, jwtVerify } from "npm:jose@5";
 const PROJECT = "__RORK_PROJECT_ID__";
 const jwks = createRemoteJWKSet(new URL("https://api.rork.com/.well-known/jwks.json"));
 const env = (n: string) => Deno.env.get(n) ?? "";
+// Endereço público da IA; não vem nos segredos da função.
+const TOOLKIT = env("EXPO_PUBLIC_TOOLKIT_URL") || "https://toolkit.rork.com";
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
 const reply = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
@@ -31,7 +33,7 @@ async function userId(req: Request): Promise<string> {
 async function moderate(text: string, image?: string) {
   const content: unknown[] = [{ type: "text", text: `Conteúdo enviado:\n"""${text}"""` }];
   if (image) content.push({ type: "image_url", image_url: { url: `data:image/jpeg;base64,${image}` } });
-  const res = await fetch(`${env("EXPO_PUBLIC_TOOLKIT_URL")}/v2/vercel/v1/chat/completions`, {
+  const res = await fetch(`${TOOLKIT}/v2/vercel/v1/chat/completions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${env("EXPO_PUBLIC_RORK_TOOLKIT_SECRET_KEY")}`, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -105,7 +107,7 @@ async function handle(user: string, b: Record<string, string>) {
     const { count } = await db.from("reports").select("*", { count: "exact", head: true }).eq("target_id", b.id);
     if ((count ?? 0) >= 3) check((await db.from(table).update({ hidden: true }).eq("id", b.id)).error);
     // Aviso ao responsável, para revisar em até 24 horas.
-    await fetch(`${env("EXPO_PUBLIC_TOOLKIT_URL")}/v2/email/form-submission`, {
+    await fetch(`${TOOLKIT}/v2/email/form-submission`, {
       method: "POST",
       headers: { Authorization: `Bearer ${env("EXPO_PUBLIC_RORK_TOOLKIT_SECRET_KEY")}`, "Content-Type": "application/json" },
       body: JSON.stringify({ form: "Denúncia na comunidade", fields: [

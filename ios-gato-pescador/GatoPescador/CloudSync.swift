@@ -89,11 +89,11 @@ final class CloudSync {
     }
 
     /// Apaga o que ficou neste aparelho depois de sair ou excluir a conta.
-    func forget() async {
+    func forget(keepProgress: Bool = false) async {
         pending?.cancel()
         userID = ""
         store?.onChange = nil
-        store?.reset()
+        if !keepProgress { store?.reset() }
         for key in ["save_owner", "save_dirty", "nickname"] { defaults.removeObject(forKey: key) }
         nickname = ""
         state = .loading

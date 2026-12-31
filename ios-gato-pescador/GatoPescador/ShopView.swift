@@ -160,7 +160,7 @@ struct PrivacyView: View {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Privacidade").font(.system(size: 30, weight: .black))
                 Text("Sua localização é usada para mostrar o mapa, os lagos e o clima perto de você. Para isso, coordenadas aproximadas são enviadas aos serviços de mapa (OpenFreeMap) e de clima (Open-Meteo).")
-                Text("Para jogar, você entra com Apple ou Google. Guardamos o identificador da conta, o e-mail, seu apelido e o progresso (coleção, moedas, itens e níveis) no servidor do jogo. Game Center recebe placares e conquistas, se você estiver conectado.")
+                Text("Você pode jogar sem conta: o progresso fica só neste aparelho. Se entrar com Apple ou Google, guardamos o identificador da conta, o e-mail, seu apelido e o progresso (coleção, moedas, itens e níveis) no servidor do jogo. Game Center recebe placares e conquistas, se você estiver conectado.")
                 Text("Na Comunidade, textos e imagens que você publica ficam visíveis a outros jogadores e são analisados por uma IA (Google, via Vercel AI Gateway) antes de aparecer. Você pode denunciar, bloquear e apagar. Proibido conteúdo sexual, violento, de ódio, bullying, golpes, links e dados pessoais.")
                 Text("Excluir a conta, em Comunidade > Conta, apaga seus dados do jogo. Suporte: rafalilisolv@icloud.com")
                 Text("Compras são processadas pela Apple e validadas pelo RevenueCat, que recebe o identificador da sua conta e os dados da compra.")

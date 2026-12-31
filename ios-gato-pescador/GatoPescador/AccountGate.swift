@@ -1,11 +1,12 @@
 import SwiftUI
 
-/// Só deixa jogar com uma conta: entrada, apelido e sincronização.
+/// Entrada (com conta ou como convidado), apelido e sincronização.
 struct AccountGate: View {
     @Environment(AuthManager.self) private var auth
     @Environment(CloudSync.self) private var sync
     @Environment(GameStore.self) private var store
     @Environment(\.scenePhase) private var phase
+    @AppStorage("guest") private var guest = false
 
     var body: some View {
         @Bindable var auth = auth
@@ -20,6 +21,8 @@ struct AccountGate: View {
                 case .loading: waiting.task(id: user.id) { await sync.start(auth: auth, store: store, userID: user.id) }
                 case .failed(let message): retry(message, user.id)
                 }
+            } else if guest {
+                ContentView()
             } else if auth.isLoading {
                 waiting
             } else {
@@ -56,6 +59,7 @@ struct AccountGate: View {
 struct SignInView: View {
     @Environment(AuthManager.self) private var auth
     @State private var showPrivacy = false
+    @AppStorage("guest") private var guest = false
 
     var body: some View {
         ZStack {
@@ -74,7 +78,13 @@ struct SignInView: View {
                 button("Continuar com o Google", provider: "google", background: .white, foreground: .black) {
                     Text("G").font(.system(size: 19, weight: .bold)).foregroundStyle(Color(hex: 0x4285F4))
                 }
-                Text("Seu progresso fica salvo na sua conta. A partir de 13 anos.")
+                Button("Jogar sem conta") { guest = true }
+                    .font(.system(size: 18, weight: .semibold))
+                    .frame(maxWidth: .infinity, minHeight: 52)
+                    .overlay(RoundedRectangle(cornerRadius: 12).stroke(.white.opacity(0.5), lineWidth: 1.5))
+                    .disabled(auth.isSigningIn)
+                Text("Com conta, seu progresso fica salvo na nuvem e você participa da Comunidade. A partir de 13 anos.")
+                    .multilineTextAlignment(.center)
                     .font(.footnote).opacity(0.7)
                 Button("Privacidade e regras") { showPrivacy = true }.font(.footnote.weight(.semibold))
             }
@@ -124,7 +134,7 @@ struct ProfileSetupView: View {
                     .buttonStyle(InkButtonStyle())
                     .disabled(!accepted || name.trimmingCharacters(in: .whitespaces).count < 3 || busy)
                     .opacity(accepted && name.count >= 3 ? 1 : 0.5)
-                Button("Usar outra conta") { Task { await auth.signOut(); await sync.forget() } }
+                Button("Voltar") { Task { await auth.signOut(); await sync.forget(keepProgress: true) } }
                     .frame(maxWidth: .infinity)
             }
             .padding(24).frame(maxWidth: 520).frame(maxWidth: .infinity)

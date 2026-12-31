@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
 type Section = { title: string; text: string };
 
 const PT: Section[] = [
-  { title: "Conta obrigatória", text: "Para jogar, você entra com Apple ou Google. Guardamos o identificador da conta, nome e e-mail recebidos no login, seu apelido e o progresso (coleção, moedas, itens e níveis) nos servidores do jogo (Rork e Supabase)." },
+  { title: "Conta opcional", text: "Você pode jogar sem conta; o progresso fica só no aparelho. Se entrar com Apple ou Google (necessário para a Comunidade e o progresso na nuvem), guardamos o identificador da conta, nome e e-mail recebidos no login, seu apelido e o progresso (coleção, moedas, itens e níveis) nos servidores do jogo (Rork e Supabase)." },
   { title: "Localização", text: "Usamos sua localização, enquanto o jogo está aberto, para mostrar o mapa, os lagos e o clima. Coordenadas são enviadas aos serviços de mapa (OpenFreeMap) e de clima (Open-Meteo). Não guardamos o histórico dos seus trajetos." },
   { title: "Comunidade", text: "Apelido, textos e imagens publicados ficam visíveis a outros jogadores. Antes de aparecer, são analisados por uma IA (Google, via Vercel AI Gateway). Denúncias são enviadas ao responsável pelo jogo." },
   { title: "Regras de uso", text: "Idade mínima de 13 anos; menores de 18 precisam de autorização do responsável. Não há tolerância para conteúdo sexual ou violento, ódio, assédio, bullying, golpes, links ou dados pessoais. É possível denunciar e bloquear; denúncias são analisadas em até 24 horas e quem descumprir pode ser removido." },
@@ -27,7 +27,7 @@ const PT: Section[] = [
 ];
 
 const EN: Section[] = [
-  { title: "Account required", text: "You sign in with Apple or Google to play. We store your account identifier, the name and email received at sign-in, your nickname and progress (collection, coins, gear and levels) on the game servers (Rork and Supabase)." },
+  { title: "Optional account", text: "You can play without an account; progress then stays on your device. If you sign in with Apple or Google (needed for the community and cloud progress), we store your account identifier, the name and email received at sign-in, your nickname and progress (collection, coins, gear and levels) on the game servers (Rork and Supabase)." },
   { title: "Location", text: "While the game is open we use your location to show the map, lakes and weather. Coordinates are sent to the map (OpenFreeMap) and weather (Open-Meteo) services. We keep no history of your movements." },
   { title: "Community", text: "Your nickname, posts and images are visible to other players. Before appearing they are reviewed by AI (Google, via Vercel AI Gateway). Reports are sent to the game owner." },
   { title: "Terms of use", text: "Minimum age 13; under 18 requires a guardian's permission. There is zero tolerance for sexual or violent content, hate, harassment, bullying, scams, links or personal data. You can report and block; reports are reviewed within 24 hours and offenders may be removed." },
