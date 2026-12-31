@@ -29,7 +29,7 @@ final class PurchaseService {
     func price(_ id: String) -> String? { products[id]?.localizedPriceString }
 
     func load() async {
-        guard configured, products.isEmpty else { return }
+        guard configured, products.count < Self.coinPacks.count + 1 else { return }
         let list = await Purchases.shared.products(Self.coinPacks.map(\.id) + [Self.captainRod])
         for p in list { products[p.productIdentifier] = p }
     }

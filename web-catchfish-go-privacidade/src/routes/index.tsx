@@ -16,21 +16,25 @@ export const Route = createFileRoute("/")({
 type Section = { title: string; text: string };
 
 const PT: Section[] = [
-  { title: "Localização", text: "Usamos sua localização, enquanto o jogo está aberto, para mostrar o mapa, os lagos e o clima perto de você. Coordenadas são enviadas aos serviços de mapa (OpenFreeMap) e de clima (Open-Meteo). Não criamos histórico dos seus trajetos em servidores nossos." },
-  { title: "Dados salvos no aparelho", text: "Coleção, moedas, itens e níveis ficam no seu iPhone. Apagar o app apaga esses dados." },
-  { title: "Game Center", text: "Se você estiver conectado, placares e conquistas são enviados ao Game Center da Apple." },
-  { title: "Compras", text: "As compras são processadas pela Apple e validadas pelo RevenueCat, que recebe um identificador anônimo e os dados da compra." },
+  { title: "Conta obrigatória", text: "Para jogar, você entra com Apple ou Google. Guardamos o identificador da conta, nome e e-mail recebidos no login, seu apelido e o progresso (coleção, moedas, itens e níveis) nos servidores do jogo (Rork e Supabase)." },
+  { title: "Localização", text: "Usamos sua localização, enquanto o jogo está aberto, para mostrar o mapa, os lagos e o clima. Coordenadas são enviadas aos serviços de mapa (OpenFreeMap) e de clima (Open-Meteo). Não guardamos o histórico dos seus trajetos." },
+  { title: "Comunidade", text: "Apelido, textos e imagens publicados ficam visíveis a outros jogadores. Antes de aparecer, são analisados por uma IA (Google, via Vercel AI Gateway). Denúncias são enviadas ao responsável pelo jogo." },
+  { title: "Regras de uso", text: "Idade mínima de 13 anos; menores de 18 precisam de autorização do responsável. Não há tolerância para conteúdo sexual ou violento, ódio, assédio, bullying, golpes, links ou dados pessoais. É possível denunciar e bloquear; denúncias são analisadas em até 24 horas e quem descumprir pode ser removido." },
+  { title: "Excluir sua conta", text: "No app: Comunidade, ícone Conta, Excluir minha conta. Apaga progresso, moedas, publicações e comentários. Você também pode pedir a exclusão por e-mail." },
+  { title: "Game Center e compras", text: "Placares e conquistas vão ao Game Center, se conectado. Compras são processadas pela Apple e validadas pelo RevenueCat, que recebe o identificador da conta e os dados da compra." },
   { title: "Publicidade e rastreamento", text: "O jogo não tem anúncios, não rastreia você entre apps e não vende dados." },
-  { title: "Seus direitos e suporte", text: "Para dúvidas, suporte ou pedidos sobre seus dados, escreva para o e-mail abaixo." },
+  { title: "Suporte", text: "Para dúvidas, denúncias ou pedidos sobre seus dados, escreva para o e-mail abaixo." },
 ];
 
 const EN: Section[] = [
-  { title: "Location", text: "While the game is open we use your location to show the map, lakes and weather near you. Coordinates are sent to the map (OpenFreeMap) and weather (Open-Meteo) services. We keep no history of your movements on our servers." },
-  { title: "Data on your device", text: "Your collection, coins, gear and levels are stored on your iPhone. Deleting the app deletes them." },
-  { title: "Game Center", text: "If you are signed in, scores and achievements are sent to Apple's Game Center." },
-  { title: "Purchases", text: "Purchases are processed by Apple and validated by RevenueCat, which receives an anonymous identifier and purchase data." },
+  { title: "Account required", text: "You sign in with Apple or Google to play. We store your account identifier, the name and email received at sign-in, your nickname and progress (collection, coins, gear and levels) on the game servers (Rork and Supabase)." },
+  { title: "Location", text: "While the game is open we use your location to show the map, lakes and weather. Coordinates are sent to the map (OpenFreeMap) and weather (Open-Meteo) services. We keep no history of your movements." },
+  { title: "Community", text: "Your nickname, posts and images are visible to other players. Before appearing they are reviewed by AI (Google, via Vercel AI Gateway). Reports are sent to the game owner." },
+  { title: "Terms of use", text: "Minimum age 13; under 18 requires a guardian's permission. There is zero tolerance for sexual or violent content, hate, harassment, bullying, scams, links or personal data. You can report and block; reports are reviewed within 24 hours and offenders may be removed." },
+  { title: "Deleting your account", text: "In the app: Comunidade, Conta icon, Excluir minha conta. This erases progress, coins, posts and comments. You can also ask by email." },
+  { title: "Game Center and purchases", text: "Scores and achievements go to Game Center if signed in. Purchases are processed by Apple and validated by RevenueCat, which receives your account identifier and purchase data." },
   { title: "Ads and tracking", text: "The game has no ads, does not track you across apps and does not sell data." },
-  { title: "Your rights and support", text: "For questions, support or data requests, write to the email below." },
+  { title: "Support", text: "For questions, reports or data requests, write to the email below." },
 ];
 
 function Block({ heading, updated, sections }: { heading: string; updated: string; sections: Section[] }) {
@@ -58,8 +62,8 @@ function Index() {
         <h1 className="text-4xl font-black">
           Aventura Pescador <span className="text-[#13A4F0]">GO</span>
         </h1>
-        <Block heading="Privacidade e suporte" updated="Atualizada em 23 de dezembro de 2026" sections={PT} />
-        <Block heading="Privacy and support" updated="Updated December 23, 2026" sections={EN} />
+        <Block heading="Privacidade e suporte" updated="Atualizada em 31 de dezembro de 2026" sections={PT} />
+        <Block heading="Privacy and support" updated="Updated December 31, 2026" sections={EN} />
       </div>
     </main>
   );

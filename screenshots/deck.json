@@ -1,133 +1,173 @@
 {
   "appContext": {
-    "appName": "Gato Pescador",
+    "appName": "Aventura Pescador GO",
     "category": "Games",
-    "summary": "Jogo de pesca em mundo real: explore lagos reais perto de você no mapa 3D com o gato pescador, pesque peixes, monte sua coleção no aquário, compre varas, linhas e iscas na loja e cumpra missões. Headlines curtas em português celebrando explorar lagos reais, pescar peixes, coleção no aquário, loja com varas e iscas, e missões."
+    "summary": "Jogo de pesca em mundo real para público de 13 a 17 anos, visual sóbrio: explore lagos virtuais pela sua cidade no mapa com o gato pescador, pesque peixes raros e épicos, monte sua coleção no aquário (34 espécies), compre varas, linhas e iscas na loja, cumpra missões, compartilhe dicas e experiências na Comunidade e entre com Apple ou Google para salvar o progresso. Headlines curtas em pt-BR, tom direto e nada infantil."
   },
   "devices": {
     "iphone": {
       "theme": {
-        "style": "Mundo de jogo casual, acolhedor e ensolarado, com base creme #FFF6E6 e formas arredondadas e macias em azul #13A4F0, amarelo #F5C84B e roxo #B445C4. Acabamento 3D fosco, como argila, com luz quente e difusa, sombras suaves e um leve grão de papel. O topo de cada fundo é claro e calmo para o título em tinta #1B1B1F, e a energia se concentra nas laterais e na base.",
-        "headlineFont": "font-family: 'Nunito', sans-serif; font-weight: 900; @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@900&display=swap');",
-        "headlineFontSize": 132,
+        "style": "Visual editorial e sóbrio, como uma revista de vida ao ar livre para adolescentes: base de papel claro #F2F0EB, tinta #14222C nos títulos e formas planas em azul petróleo, com âmbar e roxo usados com moderação. Composições minimalistas com grão de papel sutil, luz difusa e sombras muito leves, sem contornos grossos, cores doces ou mascotes. O topo é sempre claro e vazio para o título, e a energia fica na metade inferior, atrás do aparelho.",
+        "headlineFont": "font-family: 'Manrope', sans-serif; font-weight: 800; @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@800&display=swap');",
+        "headlineFontSize": 128,
         "mockupIds": {
           "iphone": "silver",
           "ipad": "silver"
         },
         "palette": {
-          "primary": "#FFF6E6",
-          "secondary": "#13A4F0",
-          "accent": "#F5C84B"
+          "primary": "#F2F0EB",
+          "secondary": "#1C6E8C",
+          "accent": "#E2A93B"
         },
         "layoutId": "hero-clipped"
       },
       "slides": [
         {
           "label": "Explorar",
-          "capture": "screenshots/.deck-captures/iphone/01-explorar.png",
+          "capture": "screenshots/captures/iphone/01-explorar.png",
           "prompt": "Explorar",
-          "backgroundPrompt": "3D rendered abstract scene with broad, soft matte azure blue (#13A4F0) waves of rounded clay sweeping across the lower two thirds, layered with small sunflower yellow (#F5C84B) pebble shapes and a single orchid purple (#B445C4) curve on a warm cream (#FFF6E6) base. Warm diffused sunlight from the top-left, gentle soft shadows, subtle paper grain and layered depth, with the upper 30% calm plain cream. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "backgroundPrompt": "Flat editorial vector-style artwork with broad, smooth organic shapes in petroleum blue #1C6E8C rising from the lower half over a warm off-white #F2F0EB base, with one small amber #E2A93B circle near the right edge. Soft diffused light from the top left, fine paper grain and very subtle layered shadows, with the upper 30% plain, light and empty. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
           "background": "screenshots/backgrounds/iphone-explorar.png"
         },
         {
           "label": "Peixe",
-          "capture": "screenshots/.deck-captures/iphone/02-peixe.png",
+          "capture": "screenshots/captures/iphone/02-peixe.png",
           "prompt": "Peixe",
-          "backgroundPrompt": "3D rendered abstract composition of concentric rounded rings in matte azure blue (#13A4F0) expanding from the lower center, with glossy sunflower yellow (#F5C84B) droplets and tiny orchid purple (#B445C4) spheres bouncing outward over warm cream (#FFF6E6). Bright light from the top-right, crisp soft shadows, shallow depth of field on the edges and fine grain, with the upper 30% open and calm cream. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "backgroundPrompt": "Minimalist flat geometric artwork with large concentric arcs in muted purple #6B4A8E and petroleum blue #1C6E8C expanding from the lower right corner, crossed by one thin amber #E2A93B arc, on off-white #F2F0EB. Even soft light from the upper right, matte paper texture and shallow depth between layers, with the upper 30% clean and light. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
           "background": "screenshots/backgrounds/iphone-peixe.png"
         },
         {
           "label": "Colecao",
-          "capture": "screenshots/.deck-captures/iphone/03-colecao.png",
+          "capture": "screenshots/captures/iphone/03-colecao.png",
           "prompt": "Colecao",
-          "backgroundPrompt": "Soft 3D abstract art with translucent frosted bubbles of varied sizes in azure blue (#13A4F0) and orchid purple (#B445C4) rising along both sides, with a few sunflower yellow (#F5C84B) glass orbs, on a cream (#FFF6E6) to pale sky blue vertical gradient. Gentle backlight from below, delicate rim highlights, layered blur for depth and subtle grain, with the upper 30% light and uncluttered. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "backgroundPrompt": "Editorial flat composition of rounded rectangular tiles in a loose modular grid across the lower half, in petroleum blue #1C6E8C, muted purple #6B4A8E, amber #E2A93B and pale stone over off-white #F2F0EB. Gentle frontal light, matte grain and faint soft shadows, with the upper 30% open and uncluttered. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
           "background": "screenshots/backgrounds/iphone-colecao.png"
         },
         {
           "label": "Loja",
-          "capture": "screenshots/.deck-captures/iphone/04-loja.png",
+          "capture": "screenshots/captures/iphone/04-loja.png",
           "prompt": "Loja",
-          "backgroundPrompt": "3D rendered abstract scene of chunky rounded arches and stacked soft cylinders in sunflower yellow (#F5C84B) and warm apricot rising from the bottom, with azure blue (#13A4F0) and orchid purple (#B445C4) accent beads against warm cream (#FFF6E6). Golden light from the left, long soft shadows, matte clay texture and layered depth, with the upper 30% calm plain cream. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "backgroundPrompt": "Flat minimalist artwork with tall diagonal bands in amber #E2A93B, petroleum blue #1C6E8C and deep ink #14222C sweeping from lower left to middle right on an off-white #F2F0EB base. Directional soft light from the left, printed paper texture and crisp layered depth, with the upper 30% calm and light. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
           "background": "screenshots/backgrounds/iphone-loja.png"
         },
         {
+          "label": "LojaCapitao",
+          "capture": "screenshots/captures/iphone/05-lojacapitao.png",
+          "prompt": "LojaCapitao",
+          "backgroundPrompt": "Sober flat artwork with a large deep ink #14222C half circle anchored at the bottom, framed by slim concentric bands of amber #E2A93B and muted purple #6B4A8E over warm off-white #F2F0EB. Warm low light from below, fine grain and restrained soft shadows, with the upper 30% empty and bright. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "background": "screenshots/backgrounds/iphone-lojacapitao.png"
+        },
+        {
           "label": "Missoes",
-          "capture": "screenshots/.deck-captures/iphone/06-missoes.png",
+          "capture": "screenshots/captures/iphone/06-missoes.png",
           "prompt": "Missoes",
-          "backgroundPrompt": "Playful 3D abstract art with a thick winding orchid purple (#B445C4) ribbon climbing diagonally from the lower left to the right edge, surrounded by sunflower yellow (#F5C84B) faceted gems and azure blue (#13A4F0) rounded discs on warm cream (#FFF6E6). Cheerful light from the top-center, soft rim highlights, gentle depth of field and paper grain, with the upper 30% clear and calm. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "backgroundPrompt": "Flat geometric editorial artwork with ascending stepped blocks climbing from lower left to right in petroleum blue #1C6E8C and muted purple #6B4A8E, the highest step in amber #E2A93B, on off-white #F2F0EB. Soft light from the top right, matte texture and subtle offset shadows, with the upper 30% clear and light. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
           "background": "screenshots/backgrounds/iphone-missoes.png"
+        },
+        {
+          "label": "Comunidade",
+          "capture": "screenshots/captures/iphone/07-comunidade.png",
+          "prompt": "Comunidade",
+          "backgroundPrompt": "Minimalist flat composition of large overlapping translucent circles in petroleum blue #1C6E8C, muted purple #6B4A8E and amber #E2A93B clustered across the lower half of an off-white #F2F0EB field. Even diffused light, delicate paper grain and gentle color mixing where shapes overlap, with the upper 30% plain and calm. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "background": "screenshots/backgrounds/iphone-comunidade.png"
+        },
+        {
+          "label": "Login",
+          "capture": "screenshots/captures/iphone/08-login.png",
+          "prompt": "Login",
+          "backgroundPrompt": "Calm flat artwork with wide horizontal layers of soft curves stacked at the bottom, shading from muted purple #6B4A8E to petroleum blue #1C6E8C to deep ink #14222C, with a thin amber #E2A93B line along the top layer over off-white #F2F0EB. Quiet evening light from the right, fine grain and soft depth, with most of the upper frame open and light. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "background": "screenshots/backgrounds/iphone-login.png"
         }
       ],
       "headlines": {
         "pt-BR": {
-          "Explorar": "Explore lagos<br>reais",
-          "Peixe": "Pesque<br>peixes",
-          "Colecao": "Monte seu<br>aquário",
-          "Loja": "Equipe sua<br>vara",
-          "Missoes": "Cumpra<br>missões"
+          "Explorar": "Pesque pela<br>sua cidade",
+          "Peixe": "Fisgue os<br>épicos",
+          "Colecao": "34 espécies<br>no aquário",
+          "Loja": "Monte seu<br>equipamento",
+          "LojaCapitao": "Loja do<br>Capitão",
+          "Missoes": "Cumpra<br>missões",
+          "Comunidade": "Troque<br>dicas",
+          "Login": "Salve seu<br>progresso"
         }
       }
     },
     "ipad": {
       "theme": {
-        "style": "A sunny, playful outdoor adventure world in deep lagoon teal, fresh turquoise and warm sunset orange. Glossy, soft 3D forms with flowing liquid curves and gentle bokeh evoke a bright day outdoors without competing with the game screens. Each background keeps a calm, deep upper area for white headlines, with livelier color and energy lower down.",
-        "headlineFont": "font-family: 'Nunito', sans-serif; font-weight: 900; @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@900&display=swap')",
-        "headlineFontSize": 150,
+        "style": "Sober editorial design on warm off-white #F2F0EB, with deep ink #14222C headlines and flat accents of petrol blue #1C6E8C, amber #E2A93B and muted purple #6B4A8E. Matte, minimal planes and broad organic curves evoke shorelines and depth contours in an abstract way, with soft even daylight and a fine paper grain. The top is always calm and light, the color weight sits low and at the edges, and there are no cartoon outlines, candy colors or mascots.",
+        "headlineFont": "font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&display=swap');",
+        "headlineFontSize": 128,
         "mockupIds": {
           "iphone": "silver",
           "ipad": "silver"
         },
         "palette": {
-          "primary": "#0B4F6C",
-          "secondary": "#19B5B0",
-          "accent": "#FF9F1C"
+          "primary": "#F2F0EB",
+          "secondary": "#1C6E8C",
+          "accent": "#E2A93B"
         },
         "layoutId": "hero-clipped"
       },
       "slides": [
         {
           "label": "IpadExplorar",
-          "capture": "screenshots/.deck-captures/ipad/01-ipadexplorar.png",
+          "capture": "screenshots/captures/ipad/01-ipadexplorar.png",
           "prompt": "IpadExplorar",
-          "backgroundPrompt": "3D rendered abstract scene with broad, glossy concentric curves rising from the bottom in bright turquoise and emerald teal, edged with warm sunset orange, under a calm deep lagoon blue upper third. Golden sunlight from the top-right, soft volumetric rays, gentle depth of field and smooth satin texture, 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "backgroundPrompt": "Flat minimalist editorial digital art with broad layered organic curves in petrol blue #1C6E8C rising from the bottom left over warm off-white #F2F0EB, with one thin amber #E2A93B band following the upper curve. Soft even daylight from the top left, matte paper grain and subtle tonal depth, with the upper 30% left plain, light and calm and no outlines or characters. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
           "background": "screenshots/backgrounds/ipad-ipadexplorar.png"
         },
         {
           "label": "IpadPeixe",
-          "capture": "screenshots/.deck-captures/ipad/02-ipadpeixe.png",
+          "capture": "screenshots/captures/ipad/02-ipadpeixe.png",
           "prompt": "IpadPeixe",
-          "backgroundPrompt": "3D rendered abstract art with a dynamic spiral of liquid glass ribbons in vivid sunset orange and bright turquoise bursting diagonally from the lower left, scattering glossy round droplets over deep teal blue. Dramatic warm rim lighting from below-left, motion depth blur on the edges and a dark, uncluttered upper third, 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "backgroundPrompt": "Flat abstract editorial composition with a large muted purple #6B4A8E circle partly cropped by the right edge, overlapped by a sweeping amber #E2A93B arc and a deep ink #14222C base wedge on warm off-white #F2F0EB. Gentle side light from the right, matte grain and soft layered shadows, with the upper 30% clean, light and uncluttered and no outlines or characters. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
           "background": "screenshots/backgrounds/ipad-ipadpeixe.png"
         },
         {
           "label": "IpadColecao",
-          "capture": "screenshots/.deck-captures/ipad/03-ipadcolecao.png",
+          "capture": "screenshots/captures/ipad/03-ipadcolecao.png",
           "prompt": "IpadColecao",
-          "backgroundPrompt": "Soft 3D abstract environment with large translucent glass spheres of various sizes floating in turquoise and aquamarine, a few glowing warm orange, against a deep lagoon blue gradient that is calmest at the top. Cool diffused light from directly above, shimmering caustic reflections, layered bokeh and dreamy depth, 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "backgroundPrompt": "Minimalist paper-cut style digital art with stacked horizontal wavy strata in petrol blue #1C6E8C, muted purple #6B4A8E and deep ink #14222C filling the lower half over warm off-white #F2F0EB. Soft overhead light casts delicate shadows between the matte layers, with fine grain and a calm, empty, light upper 30%, no outlines or characters. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
           "background": "screenshots/backgrounds/ipad-ipadcolecao.png"
         },
         {
           "label": "IpadLoja",
-          "capture": "screenshots/.deck-captures/ipad/04-ipadloja.png",
+          "capture": "screenshots/captures/ipad/04-ipadloja.png",
           "prompt": "IpadLoja",
-          "backgroundPrompt": "Abstract 3D digital art with layered, smooth rounded arches in rich sunset orange, golden amber and deep teal, stacked like a glossy stage in the lower two thirds, fading to dark lagoon blue at the top. Warm studio lighting from the right, soft contact shadows between layers and a subtle grain texture, 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "backgroundPrompt": "Flat geometric editorial art with precise diagonal blocks and long slender bands in amber #E2A93B, petrol blue #1C6E8C and deep ink #14222C entering from the lower right across warm off-white #F2F0EB. Crisp low light from the lower left, matte surfaces with subtle grain and slight layered depth, with the upper 30% plain and light and no outlines or characters. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
           "background": "screenshots/backgrounds/ipad-ipadloja.png"
         },
         {
           "label": "IpadMissoes",
-          "capture": "screenshots/.deck-captures/ipad/05-ipadmissoes.png",
+          "capture": "screenshots/captures/ipad/05-ipadmissoes.png",
           "prompt": "IpadMissoes",
-          "backgroundPrompt": "3D rendered abstract scene with radiant wide beams fanning upward from the bottom center in golden orange and bright turquoise, with small glossy confetti-like discs floating along the sides over deep teal blue. Celebratory warm backlight, soft glow, shallow depth of field and a calm darker upper third, 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "backgroundPrompt": "Flat minimalist digital art with ascending stepped planes in petrol blue #1C6E8C climbing from bottom left to right on warm off-white #F2F0EB, topped by a single amber #E2A93B disc near the right edge and a small muted purple #6B4A8E accent. Warm directional light from the upper right, matte grain and soft shadows, with an open, light upper 30% and no outlines or characters. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
           "background": "screenshots/backgrounds/ipad-ipadmissoes.png"
+        },
+        {
+          "label": "IpadComunidade",
+          "capture": "screenshots/captures/ipad/06-ipadcomunidade.png",
+          "prompt": "IpadComunidade",
+          "backgroundPrompt": "Flat editorial abstract art with several large overlapping translucent circles in muted purple #6B4A8E, petrol blue #1C6E8C and amber #E2A93B gathered along the bottom and side edges of a warm off-white #F2F0EB field. Diffused frontal daylight, matte texture with fine grain and gentle color mixing where shapes overlap, keeping the upper 30% quiet and light with no outlines or characters. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "background": "screenshots/backgrounds/ipad-ipadcomunidade.png"
+        },
+        {
+          "label": "IpadLogin",
+          "capture": "screenshots/captures/ipad/07-ipadlogin.png",
+          "prompt": "IpadLogin",
+          "backgroundPrompt": "Minimalist flat digital art with wide concentric half-rings in deep ink #14222C, petrol blue #1C6E8C and amber #E2A93B rising symmetrically from the bottom center on warm off-white #F2F0EB. Soft balanced light from above, matte paper grain and subtle depth between rings, with a spacious, light upper 30% and no outlines or characters. 8K quality, ultra smooth gradients, premium feel, no text, no letters, no UI elements, no device mockups",
+          "background": "screenshots/backgrounds/ipad-ipadlogin.png"
         }
       ],
       "headlines": {
         "pt-BR": {
-          "IpadExplorar": "Explore lagos<br>reais",
-          "IpadPeixe": "Fisgue<br>peixões",
-          "IpadColecao": "Monte seu<br>aquário",
-          "IpadLoja": "Varas<br>Iscas top",
-          "IpadMissoes": "Cumpra<br>missões"
+          "IpadExplorar": "Lagos no mapa<br>da sua cidade",
+          "IpadPeixe": "Fisgue peixes<br>épicos",
+          "IpadColecao": "34 espécies<br>no aquário",
+          "IpadLoja": "Monte seu<br>equipamento",
+          "IpadMissoes": "Cumpra<br>missões",
+          "IpadComunidade": "Troque dicas<br>na Comunidade",
+          "IpadLogin": "Salve seu<br>progresso"
         }
       }
     }

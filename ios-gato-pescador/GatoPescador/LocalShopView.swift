@@ -14,15 +14,15 @@ struct LocalShopView: View {
                     Image(systemName: category.icon).font(.system(size: 26, weight: .bold)).foregroundStyle(.white)
                         .frame(width: 60, height: 60)
                         .background(Circle().fill(Color(hex: category.color)))
-                        .overlay(Circle().stroke(Theme.ink, lineWidth: 3))
+                        .overlay(Circle().stroke(Theme.ink.opacity(0.25), lineWidth: 1))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(category.title).font(.system(size: 26, weight: .heavy, design: .rounded))
-                        Text("Loja local · itens raros").font(.system(size: 14, weight: .semibold, design: .rounded)).foregroundStyle(Theme.muted)
+                        Text(category.title).font(.system(size: 26, weight: .heavy))
+                        Text("Loja local · itens raros").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.muted)
                     }
                     Spacer(minLength: 0)
                 }
                 Label("\(store.wallet.coins) moedas", systemImage: "dollarsign.circle.fill")
-                    .font(.system(size: 18, weight: .heavy, design: .rounded)).monospacedDigit()
+                    .font(.system(size: 18, weight: .heavy)).monospacedDigit()
                     .padding(.horizontal, 14).padding(.vertical, 8).inkCard(radius: 16)
                 ForEach(Gear.all.filter { $0.shops.contains(category) }) { card($0) }
                 Button("Sair da loja") { SFX.play(.tap); dismiss() }.buttonStyle(InkButtonStyle(color: Theme.yellow, fg: Theme.ink))
@@ -44,16 +44,16 @@ struct LocalShopView: View {
                 Image(systemName: g.icon).font(.system(size: 22, weight: .bold))
                     .frame(width: 46, height: 46)
                     .background(Circle().fill(Theme.yellow))
-                    .overlay(Circle().stroke(Theme.ink, lineWidth: 2.5))
+                    .overlay(Circle().stroke(Theme.ink.opacity(0.25), lineWidth: 1))
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(g.name).font(.system(size: 18, weight: .heavy, design: .rounded))
-                    Text(g.desc).font(.system(size: 14, weight: .medium, design: .rounded)).foregroundStyle(Theme.muted)
-                    if g.pack > 0 { Text("Você tem: \(stock)").font(.system(size: 12, weight: .heavy, design: .rounded)).foregroundStyle(Theme.blue) }
+                    Text(g.name).font(.system(size: 18, weight: .heavy))
+                    Text(g.desc).font(.system(size: 14, weight: .medium)).foregroundStyle(Theme.muted)
+                    if g.pack > 0 { Text("Você tem: \(stock)").font(.system(size: 12, weight: .heavy)).foregroundStyle(Theme.blue) }
                 }
                 Spacer(minLength: 0)
             }
             if g.pack == 0 && owned {
-                Label("Já é seu · equipe na aba Loja", systemImage: "checkmark.circle.fill").font(.system(size: 14, weight: .bold, design: .rounded))
+                Label("Já é seu · equipe na aba Loja", systemImage: "checkmark.circle.fill").font(.system(size: 14, weight: .bold))
             } else {
                 Button(g.pack > 0 ? "\(g.pack) por \(g.price) moedas" : "\(g.price) moedas") {
                     if store.buy(g) { SFX.play(.newfish); message = "\(g.name) comprado e equipado!" }

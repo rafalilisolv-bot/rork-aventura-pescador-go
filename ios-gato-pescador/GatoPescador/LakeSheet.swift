@@ -15,21 +15,21 @@ struct LakeSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(lake.name).font(.system(size: 34, weight: .heavy, design: .rounded))
-                Text(lake.isCrack ? "Há água correndo sob o piso" : "Alcance de pesca: 3 km").font(.system(size: 15, weight: .semibold, design: .rounded)).foregroundStyle(Theme.muted)
+                Text(lake.name).font(.system(size: 34, weight: .heavy))
+                Text(lake.isCrack ? "Há água correndo sob o piso" : "Alcance de pesca: 3 km").font(.system(size: 15, weight: .semibold)).foregroundStyle(Theme.muted)
             }
             FishSceneView(scene: lake.isCrack ? FishScenes.mall(fishing: fishing) : FishScenes.lake(period: period, fishing: fishing)).id(fishing)
                 .frame(height: 260)
                 .clipShape(RoundedRectangle(cornerRadius: 24))
-                .overlay(RoundedRectangle(cornerRadius: 24).stroke(Theme.ink, lineWidth: 3))
+                .overlay(RoundedRectangle(cornerRadius: 24).stroke(Theme.ink.opacity(0.25), lineWidth: 1))
             VStack(alignment: .leading, spacing: 8) {
-                Text("Peixes de \(period.title.lowercased())").font(.system(size: 17, weight: .bold, design: .rounded))
+                Text("Peixes de \(period.title.lowercased())").font(.system(size: 17, weight: .bold))
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
                         ForEach(here) { s in
                             let known = (store.counts[s.id] ?? 0) > 0
                             Text(known ? s.name : "???")
-                                .font(.system(size: 14, weight: .bold, design: .rounded))
+                                .font(.system(size: 14, weight: .bold))
                                 .padding(.horizontal, 12).padding(.vertical, 8)
                                 .background(Capsule().fill(known ? s.rarity.color.opacity(0.35) : Color.black.opacity(0.08)))
                                 .overlay(Capsule().stroke(Theme.ink, lineWidth: 2))
@@ -46,9 +46,9 @@ struct LakeSheet: View {
                 Text("Chance de fuga: \(Int((gear.escape * 100).rounded()))% · Peixes aqui: \(store.caughtHere(lake))/\(Leveling.catchesPerLake)")
                     .foregroundStyle(Theme.muted)
             }
-            .font(.system(size: 13, weight: .bold, design: .rounded))
+            .font(.system(size: 13, weight: .bold))
             if escaped {
-                Text("O peixe escapou! Tente de novo.").font(.system(size: 16, weight: .heavy, design: .rounded)).foregroundStyle(Theme.red)
+                Text("O peixe escapou! Tente de novo.").font(.system(size: 16, weight: .heavy)).foregroundStyle(Theme.red)
             }
             TimelineView(.periodic(from: .now, by: 1)) { tl in
                 let wait = store.wait(lake, now: tl.date)

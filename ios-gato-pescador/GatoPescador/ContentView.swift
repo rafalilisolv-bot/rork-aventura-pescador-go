@@ -29,6 +29,10 @@ struct ContentView: View {
                     .screenshotScreen("aquarium", scenario: "app-store")
                     .tag("aquarium")
                     .tabItem { Label("Coleção", systemImage: "fish.fill") }
+                CommunityView()
+                    .screenshotScreen("community", scenario: "app-store")
+                    .tag("community")
+                    .tabItem { Label("Comunidade", systemImage: "bubble.left.and.bubble.right.fill") }
             }
             .tint(Theme.blue)
             if demo, tab == "catch", let lake = LakeGenerator.lakes(around: CLLocationCoordinate2D(latitude: -12.9831, longitude: -38.5053)).first,
@@ -39,6 +43,7 @@ struct ContentView: View {
             if !tutorialDone, !demo {
                 TutorialView {
                     tutorialDone = true
+                    store.changed()
                     GameCenter.authenticate(store: store)
                 }
             }

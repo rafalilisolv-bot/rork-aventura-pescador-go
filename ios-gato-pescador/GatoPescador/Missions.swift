@@ -57,6 +57,7 @@ final class GameStore {
     var progress = Progress()
     var wallet = Wallet()
     private let wkey = "wallet_v1"
+    @ObservationIgnored var onChange: (() -> Void)?
     private let key = "fish_counts_v1"
     private let pkey = "progress_v1"
 
@@ -198,7 +199,7 @@ final class GameStore {
     }
     func touchDay() {
         let t = Self.dayFmt.string(from: .now)
-        if !progress.days.contains(t) { progress.days.append(t); progress.days = Array(progress.days.suffix(60)); save() }
+        if !progress.days.contains(t) { progress.days.append(t); progress.days = Array(progress.days.suffix(60)); persist() }
     }
 
     /// Registra a pesca, atualiza missões e devolve o que foi cumprido.
@@ -244,7 +245,34 @@ final class GameStore {
         return m.species
     }
 
+    // MARK: Conta
+    func snapshot() -> CloudSave {
+        CloudSave(counts: counts, progress: progress, wallet: wallet, giftDay: lastGiftDay, tutorialDone: UserDefaults.standard.bool(forKey: "tutorial_done"))
+    }
+    func apply(_ s: CloudSave) {
+        counts = s.counts; progress = s.progress; wallet = s.wallet
+        lastGiftDay = s.giftDay
+        UserDefaults.standard.set(s.giftDay, forKey: "holiday_gift_day")
+        UserDefaults.standard.set(s.tutorialDone, forKey: "tutorial_done")
+        persist()
+        UserDefaults.standard.set(false, forKey: "save_dirty")
+        touchDay()
+    }
+    func reset() {
+        apply(CloudSave(counts: [:], progress: Progress(), wallet: Wallet(), giftDay: "", tutorialDone: false))
+    }
+    /// Avisa que há algo novo para enviar à conta.
+    func changed() {
+        UserDefaults.standard.set(true, forKey: "save_dirty")
+        onChange?()
+    }
+
     private func save() {
+        persist()
+        changed()
+    }
+
+    private func persist() {
         if let d = try? JSONEncoder().encode(counts) { UserDefaults.standard.set(d, forKey: key) }
         if let d = try? JSONEncoder().encode(progress) { UserDefaults.standard.set(d, forKey: pkey) }
         if let d = try? JSONEncoder().encode(wallet) { UserDefaults.standard.set(d, forKey: wkey) }
@@ -263,9 +291,9 @@ struct MissionsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Missões").font(.system(size: 34, weight: .heavy, design: .rounded))
+                    Text("Missões").font(.system(size: 34, weight: .heavy))
                     Text("\(Mission.all.filter(store.isClaimed).count) de \(Mission.all.count) cumpridas · \(store.progress.total) peixes pescados")
-                        .font(.system(size: 16, weight: .semibold, design: .rounded)).foregroundStyle(Theme.muted)
+                        .font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.muted)
                 }
                 Button { SFX.play(.tap); gcOff = !GameCenter.open() } label: {
                     Label("Placar e conquistas", systemImage: "gamecontroller.fill")
@@ -298,21 +326,21 @@ struct MissionsView: View {
                     .font(.system(size: 22, weight: .bold)).foregroundStyle(claimed ? .white : Theme.ink)
                     .frame(width: 46, height: 46)
                     .background(Circle().fill(claimed ? Color(hex: 0x2F9E44) : Theme.yellow))
-                    .overlay(Circle().stroke(Theme.ink, lineWidth: 2.5))
+                    .overlay(Circle().stroke(Theme.ink.opacity(0.25), lineWidth: 1))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(m.title).font(.system(size: 18, weight: .heavy, design: .rounded))
-                    Text(m.desc).font(.system(size: 14, weight: .medium, design: .rounded)).foregroundStyle(Theme.muted)
+                    Text(m.title).font(.system(size: 18, weight: .heavy))
+                    Text(m.desc).font(.system(size: 14, weight: .medium)).foregroundStyle(Theme.muted)
                 }
                 Spacer(minLength: 0)
             }
             HStack(spacing: 8) {
                 ProgressView(value: Double(v), total: Double(m.goal)).tint(Theme.blue)
-                Text("\(v)/\(m.goal)").font(.system(size: 13, weight: .heavy, design: .rounded)).monospacedDigit()
+                Text("\(v)/\(m.goal)").font(.system(size: 13, weight: .heavy)).monospacedDigit()
             }
             HStack(spacing: 6) {
                 Image(systemName: "gift.fill").foregroundStyle(Theme.purple)
                 Text(m.auto ? "Prêmio: \(m.part)" : "Prêmio: \(m.part) (\(m.species.count) \(m.species.count == 1 ? "peixe novo" : "peixes novos"))")
-                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .font(.system(size: 13, weight: .bold))
             }
             if ready {
                 Button("Resgatar prêmio") {
@@ -341,23 +369,23 @@ struct RevealSheet: View {
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         VStack(spacing: 14) {
-            Text("Missão cumprida!").font(.system(size: 30, weight: .black, design: .rounded))
-            Text(mission.part).font(.system(size: 16, weight: .bold, design: .rounded)).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
+            Text("Missão cumprida!").font(.system(size: 30, weight: .black))
+            Text(mission.part).font(.system(size: 16, weight: .bold)).foregroundStyle(Theme.muted).multilineTextAlignment(.center)
             ScrollView {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                     ForEach(species) { s in
                         VStack(spacing: 4) {
                             if let img = FishImages.image(s, silhouette: false) { Image(uiImage: img).resizable().scaledToFit().frame(height: 90) }
-                            Text(s.name).font(.system(size: 14, weight: .heavy, design: .rounded)).multilineTextAlignment(.center)
-                            Text(s.rarity.title).font(.system(size: 12, weight: .semibold, design: .rounded)).foregroundStyle(Theme.muted)
+                            Text(s.name).font(.system(size: 14, weight: .heavy)).multilineTextAlignment(.center)
+                            Text(s.rarity.title).font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.muted)
                         }
                         .padding(8).frame(maxWidth: .infinity).inkCard(radius: 16)
                     }
                 }
                 .padding(.bottom, 8)
             }
-            Text("Esses peixes já podem aparecer nos lagos!").font(.system(size: 14, weight: .semibold, design: .rounded)).foregroundStyle(Theme.muted)
-            Button("Legal!") { SFX.play(.tap); dismiss() }.buttonStyle(InkButtonStyle())
+            Text("Esses peixes já podem aparecer nos lagos!").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.muted)
+            Button("Continuar") { SFX.play(.tap); dismiss() }.buttonStyle(InkButtonStyle())
         }
         .padding(20)
         .foregroundStyle(Theme.ink)

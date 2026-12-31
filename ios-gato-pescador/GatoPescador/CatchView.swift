@@ -18,7 +18,7 @@ struct CatchView: View {
             ScrollView {
             VStack(spacing: 16) {
                 HStack(spacing: 8) {
-                    if result.isNew { badge("NOVO!", Theme.red) }
+                    if result.isNew { badge("NOVO", Theme.red) }
                     badge(s.rarity.title, s.rarity.color)
                 }
                 .scaleEffect(appear ? 1 : 0.3)
@@ -26,33 +26,33 @@ struct CatchView: View {
                     .frame(height: 300)
                     .scaleEffect(appear ? 1 : 0.2)
                 VStack(spacing: 10) {
-                    Text(s.name).font(.system(size: 38, weight: .black, design: .rounded)).multilineTextAlignment(.center)
-                    Text(s.desc).font(.system(size: 17, weight: .medium, design: .rounded)).multilineTextAlignment(.center).foregroundStyle(Theme.muted)
+                    Text(s.name).font(.system(size: 38, weight: .black)).multilineTextAlignment(.center)
+                    Text(s.desc).font(.system(size: 17, weight: .medium)).multilineTextAlignment(.center).foregroundStyle(Theme.muted)
                     Text(result.lake.isCrack ? "Pescado numa rachadura do piso · \(result.period.title)" : "Pescado em: \(result.lake.name) · \(result.period.title) · \(result.weather.title)")
-                        .font(.system(size: 13, weight: .bold, design: .rounded)).foregroundStyle(Theme.ink.opacity(0.7))
+                        .font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.ink.opacity(0.7))
                 }
                 .padding(20).frame(maxWidth: .infinity).inkCard()
                 Text("+\(result.xp) XP · +\(result.coins) moedas")
-                    .font(.system(size: 17, weight: .heavy, design: .rounded))
+                    .font(.system(size: 17, weight: .heavy))
                     .padding(.horizontal, 16).padding(.vertical, 8).inkCard(radius: 16)
                 if let l = result.levelUp {
-                    Text("Subiu para o nível \(l)!").font(.system(size: 20, weight: .black, design: .rounded))
+                    Text("Subiu para o nível \(l)!").font(.system(size: 20, weight: .black))
                 }
                 if let c = result.cooldown {
                     Label("Este ponto de pesca vai descansar por \(Int(c / 60)) min", systemImage: "timer")
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
+                        .font(.system(size: 14, weight: .bold))
                 }
                 ForEach(result.missions) { m in
                     HStack(spacing: 10) {
                         Image(systemName: "flag.checkered").font(.system(size: 20, weight: .bold))
                         VStack(alignment: .leading, spacing: 1) {
-                            Text("Missão cumprida: \(m.title)").font(.system(size: 15, weight: .heavy, design: .rounded))
-                            Text(m.auto ? "Prêmio: \(m.part)" : "Resgate o prêmio na aba Missões!").font(.system(size: 13, weight: .semibold, design: .rounded)).foregroundStyle(Theme.muted)
+                            Text("Missão cumprida: \(m.title)").font(.system(size: 15, weight: .heavy))
+                            Text(m.auto ? "Prêmio: \(m.part)" : "Resgate o prêmio na aba Missões!").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.muted)
                         }
                         Spacer(minLength: 0)
                     }
                     .padding(12).background(RoundedRectangle(cornerRadius: 16).fill(Theme.yellow.opacity(0.5)))
-                    .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.ink, lineWidth: 2.5))
+                    .overlay(RoundedRectangle(cornerRadius: 16).stroke(Theme.ink.opacity(0.25), lineWidth: 1))
                 }
                 Button("OK") { SFX.play(.tap); music.stopSpecial(); onOK() }.buttonStyle(InkButtonStyle())
             }
@@ -74,9 +74,9 @@ struct CatchView: View {
     }
 
     private func badge(_ t: String, _ c: Color) -> some View {
-        Text(t).font(.system(size: 15, weight: .black, design: .rounded)).foregroundStyle(c == Theme.yellow ? Theme.ink : .white)
+        Text(t).font(.system(size: 15, weight: .black)).foregroundStyle(c == Theme.yellow ? Theme.ink : .white)
             .padding(.horizontal, 14).padding(.vertical, 6)
-            .background(Capsule().fill(c)).overlay(Capsule().stroke(Theme.ink, lineWidth: 3))
+            .background(Capsule().fill(c)).overlay(Capsule().stroke(Theme.ink.opacity(0.25), lineWidth: 1))
     }
 
     private var rays: some View {

@@ -6,27 +6,27 @@
   "screenshotPrompts": [
     {
       "label": "Explorar",
-      "screenDescription": "Explorar: mapa 3D com lago perto do gato, card do Lago das Nuvens com botão Pescar, sem card de localização",
+      "screenDescription": "Explorar: Scope Reticle, Volume High, Lago das Nuvens, Orient To Phone, Pescar, Explorar",
       "requiredLabels": [
         "Scope Reticle",
         "Volume High",
-        "Explorar",
         "Lago das Nuvens",
-        "Pescar"
+        "Orient To Phone",
+        "Pescar",
+        "Explorar"
       ],
-      "prompt": "Explorar",
-      "screenshotTarget": "explore"
+      "prompt": "Explorar"
     },
     {
       "label": "Peixe",
-      "screenDescription": "Peixe: NOVO!, Épico, Scope Reticle, Volume High, Dourado Real, Usa uma coroa que ele mesmo achou no fundo do lago. Só desfila no pôr do sol.",
+      "screenDescription": "Peixe: NOVO, Épico, Scope Reticle, Volume High, Dourado Real, Carrega uma coroa recuperada do fundo. Só se mostra no pôr do sol.",
       "requiredLabels": [
-        "NOVO!",
+        "NOVO",
         "Épico",
         "Scope Reticle",
         "Volume High",
         "Dourado Real",
-        "Usa uma coroa que ele mesmo achou no fundo do lago. Só desfila no pôr do sol."
+        "Carrega uma coroa recuperada do fundo. Só se mostra no pôr do sol."
       ],
       "prompt": "Peixe",
       "screenshotTarget": "catch"
@@ -47,28 +47,28 @@
     },
     {
       "label": "Loja",
-      "screenDescription": "Loja: Loja, Varas, Linhas, Iscas, Chances de cada raridade, Vara de Bambu",
+      "screenDescription": "Loja: Loja do Gato, Itens comuns. Os raros ficam nas lojas locais: ande pelo mapa e procure as plaquinhas., Progress, Varas, Linhas, Iscas",
       "requiredLabels": [
-        "Loja",
+        "Loja do Gato",
+        "Itens comuns. Os raros ficam nas lojas locais: ande pelo mapa e procure as plaquinhas.",
+        "Progress",
         "Varas",
         "Linhas",
-        "Iscas",
-        "Chances de cada raridade",
-        "Vara de Bambu"
+        "Iscas"
       ],
       "prompt": "Loja",
       "screenshotTarget": "shop"
     },
     {
       "label": "LojaCapitao",
-      "screenDescription": "LojaCapitao: Vara de Fibra, Flash, Leve e rápida, atrai um pouco mais os raros., Vara Dourada, Sparkle, Chama raros e rende mais moedas, mas o brilho assusta: alguns fogem.",
+      "screenDescription": "LojaCapitao: Difícil de manejar: lance lento e peixes escapam. Quem consegue ganha XP em dobro., Vara de Fibra, Flash, Leve e rápida, atrai um pouco mais os raros., Vara Dourada, Sparkle",
       "requiredLabels": [
+        "Difícil de manejar: lance lento e peixes escapam. Quem consegue ganha XP em dobro.",
         "Vara de Fibra",
         "Flash",
         "Leve e rápida, atrai um pouco mais os raros.",
         "Vara Dourada",
-        "Sparkle",
-        "Chama raros e rende mais moedas, mas o brilho assusta: alguns fogem."
+        "Sparkle"
       ],
       "prompt": "LojaCapitao",
       "setup": [
@@ -91,6 +91,34 @@
       ],
       "prompt": "Missoes",
       "screenshotTarget": "missions"
+    },
+    {
+      "label": "Comunidade",
+      "screenDescription": "Comunidade: Conta, Publicar, Comunidade, Tudo, Dica, Experiência",
+      "requiredLabels": [
+        "Conta",
+        "Publicar",
+        "Comunidade",
+        "Tudo",
+        "Dica",
+        "Experiência"
+      ],
+      "prompt": "Comunidade",
+      "screenshotTarget": "community"
+    },
+    {
+      "label": "Login",
+      "screenDescription": "Login: Water Waves, Aventura Pescador GO, Explore sua cidade, descubra espécies raras e troque estratégias com outros pescadores., Continuar com a Apple, G, Continuar com o Google, Privacidade e regras",
+      "requiredLabels": [
+        "Water Waves",
+        "Aventura Pescador GO",
+        "Explore sua cidade, descubra espécies raras e troque estratégias com outros pescadores.",
+        "Continuar com a Apple",
+        "G, Continuar com o Google",
+        "Privacidade e regras"
+      ],
+      "prompt": "Login",
+      "screenshotTarget": "login"
     }
   ]
 }

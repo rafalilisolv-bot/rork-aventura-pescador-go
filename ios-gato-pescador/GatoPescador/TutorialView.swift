@@ -7,13 +7,13 @@ struct TutorialView: View {
     @State private var shown = 0
 
     private let lines: [(String, String)] = [
-        ("hand.wave.fill", "Miau! Eu sou o Gato Pescador. Que bom ter você aqui! Vou te ensinar a pescar."),
+        ("hand.wave.fill", "Eu sou o Gato Pescador. Há espécies neste mundo que poucos já viram. Vou mostrar como encontrá-las."),
         ("map.fill", "Os lagos aparecem no mapa, perto de você de verdade. Chegue a até 3 km de um deles e toque em \"Pescar\"."),
-        ("figure.fishing", "No lago, toque em \"Sortear peixe\". Eu lanço a linha e torço os bigodes!"),
+        ("figure.fishing", "No lago, toque em \"Sortear peixe\". Eu lanço a linha, e o resto depende do seu equipamento."),
         ("sunrise.fill", "Cada horário tem peixes diferentes. A chuva e certas horas escondem surpresas..."),
         ("bag.fill", "Peixes rendem moedas. Na Loja você pega varas, linhas e iscas. Cuidado: algumas ajudam, outras complicam!"),
         ("timer", "Depois de 3 peixes no mesmo lago, ele precisa descansar. Quanto maior o seu nível, maior a espera. Que tal visitar outro lago?"),
-        ("flag.checkered", "Cumpra missões para liberar peixes novos. Agora vamos pescar, parceiro!"),
+        ("flag.checkered", "Missões liberam espécies novas. Na Comunidade, troque estratégias com outros pescadores. Boa pesca."),
     ]
 
     private var text: String { lines[step].1 }
@@ -25,22 +25,22 @@ struct TutorialView: View {
                 HStack {
                     Spacer()
                     Button("Pular") { onDone() }
-                        .font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundStyle(.white).padding()
+                        .font(.system(size: 15, weight: .heavy)).foregroundStyle(.white).padding()
                 }
                 Spacer(minLength: 0)
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
                         Label("Gato Pescador", systemImage: lines[step].0)
-                            .font(.system(size: 15, weight: .black, design: .rounded)).foregroundStyle(Theme.blue)
+                            .font(.system(size: 15, weight: .black)).foregroundStyle(Theme.blue)
                         Spacer()
-                        Text("\(step + 1)/\(lines.count)").font(.system(size: 13, weight: .bold, design: .rounded)).foregroundStyle(Theme.muted)
+                        Text("\(step + 1)/\(lines.count)").font(.system(size: 13, weight: .bold)).foregroundStyle(Theme.muted)
                     }
                     ZStack(alignment: .topLeading) {
                         Text(text).hidden()
                         Text(String(text.prefix(shown))).accessibilityLabel(text)
                     }
-                    .font(.system(size: 19, weight: .semibold, design: .rounded))
-                    Button(step == lines.count - 1 ? "Vamos pescar!" : "Continuar") { advance() }
+                    .font(.system(size: 19, weight: .semibold))
+                    Button(step == lines.count - 1 ? "Começar" : "Continuar") { advance() }
                         .buttonStyle(InkButtonStyle())
                 }
                 .padding(18).inkCard()

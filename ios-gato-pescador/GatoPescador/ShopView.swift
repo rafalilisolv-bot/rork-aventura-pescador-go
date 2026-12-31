@@ -12,14 +12,14 @@ struct ShopView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 HStack {
-                    Text("Loja do Gato").font(.system(size: 34, weight: .heavy, design: .rounded))
+                    Text("Loja do Gato").font(.system(size: 34, weight: .heavy))
                     Spacer()
                     Label("\(store.wallet.coins)", systemImage: "dollarsign.circle.fill")
-                        .font(.system(size: 18, weight: .heavy, design: .rounded)).monospacedDigit()
+                        .font(.system(size: 18, weight: .heavy)).monospacedDigit()
                         .padding(.horizontal, 14).padding(.vertical, 8).inkCard(radius: 16)
                 }
                 Text("Itens comuns. Os raros ficam nas lojas locais: ande pelo mapa e procure as plaquinhas.")
-                    .font(.system(size: 14, weight: .semibold, design: .rounded)).foregroundStyle(Theme.muted)
+                    .font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.muted)
                 LevelBar()
                 Picker("Tipo", selection: $kind) {
                     ForEach(GearKind.allCases) { Text($0.title).tag($0) }
@@ -54,18 +54,18 @@ struct ShopView: View {
                 Image(systemName: g.icon).font(.system(size: 20, weight: .bold))
                     .frame(width: 46, height: 46)
                     .background(Circle().fill(g.premium ? Theme.purple.opacity(0.4) : Theme.yellow))
-                    .overlay(Circle().stroke(Theme.ink, lineWidth: 2.5))
+                    .overlay(Circle().stroke(Theme.ink.opacity(0.25), lineWidth: 1))
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(g.name).font(.system(size: 18, weight: .heavy, design: .rounded))
-                    Text(g.desc).font(.system(size: 14, weight: .medium, design: .rounded)).foregroundStyle(Theme.muted)
-                    Text(effects(g)).font(.system(size: 12, weight: .bold, design: .rounded))
-                    if g.pack > 0 { Text("Você tem: \(stock)").font(.system(size: 12, weight: .heavy, design: .rounded)).foregroundStyle(Theme.blue) }
+                    Text(g.name).font(.system(size: 18, weight: .heavy))
+                    Text(g.desc).font(.system(size: 14, weight: .medium)).foregroundStyle(Theme.muted)
+                    Text(effects(g)).font(.system(size: 12, weight: .bold))
+                    if g.pack > 0 { Text("Você tem: \(stock)").font(.system(size: 12, weight: .heavy)).foregroundStyle(Theme.blue) }
                 }
                 Spacer(minLength: 0)
             }
             HStack(spacing: 10) {
                 if locked {
-                    Label("Libera no nível \(g.level)", systemImage: "lock.fill").font(.system(size: 14, weight: .bold, design: .rounded)).foregroundStyle(Theme.muted)
+                    Label("Libera no nível \(g.level)", systemImage: "lock.fill").font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.muted)
                 } else {
                     if g.premium && !owned {
                         Button(iap.price(PurchaseService.captainRod).map { "Comprar · \($0)" } ?? "Comprar") { buy(PurchaseService.captainRod) }
@@ -78,7 +78,7 @@ struct ShopView: View {
                         .buttonStyle(InkButtonStyle(color: Theme.yellow, fg: Theme.ink))
                     }
                     if equipped {
-                        Label("Equipado", systemImage: "checkmark.circle.fill").font(.system(size: 15, weight: .heavy, design: .rounded))
+                        Label("Equipado", systemImage: "checkmark.circle.fill").font(.system(size: 15, weight: .heavy))
                             .foregroundStyle(Theme.blue).frame(maxWidth: .infinity)
                     } else if (g.pack > 0 && stock > 0) || (g.pack == 0 && owned) {
                         Button("Equipar") { SFX.play(.select); store.equip(g) }.buttonStyle(InkButtonStyle())
@@ -104,7 +104,7 @@ struct ShopView: View {
 
     private var coinsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Pacotes de moedas").font(.system(size: 22, weight: .heavy, design: .rounded)).padding(.top, 8)
+            Text("Pacotes de moedas").font(.system(size: 22, weight: .heavy)).padding(.top, 8)
             ForEach(PurchaseService.coinPacks, id: \.id) { pack in
                 Button { buy(pack.id) } label: {
                     HStack {
@@ -126,7 +126,7 @@ struct ShopView: View {
                 Spacer()
                 Button("Privacidade") { showPrivacy = true }
             }
-            .font(.system(size: 13, weight: .bold, design: .rounded))
+            .font(.system(size: 13, weight: .bold))
         }
     }
 
@@ -141,13 +141,13 @@ struct LevelBar: View {
         let l = store.level, base = Leveling.need(l), next = Leveling.need(l + 1)
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                Text("Nível \(l)").font(.system(size: 17, weight: .heavy, design: .rounded))
+                Text("Nível \(l)").font(.system(size: 17, weight: .heavy))
                 Spacer()
-                Text("\(store.wallet.xp - base)/\(next - base) XP").font(.system(size: 13, weight: .bold, design: .rounded)).monospacedDigit().foregroundStyle(Theme.muted)
+                Text("\(store.wallet.xp - base)/\(next - base) XP").font(.system(size: 13, weight: .bold)).monospacedDigit().foregroundStyle(Theme.muted)
             }
             ProgressView(value: Double(store.wallet.xp - base), total: Double(next - base)).tint(Theme.purple)
             Text("Espera por lago neste nível: \(Int(Leveling.cooldown(level: l) / 60)) min a cada \(Leveling.catchesPerLake) peixes")
-                .font(.system(size: 12, weight: .semibold, design: .rounded)).foregroundStyle(Theme.muted)
+                .font(.system(size: 12, weight: .semibold)).foregroundStyle(Theme.muted)
         }
         .padding(14).inkCard(radius: 18)
     }
@@ -158,13 +158,15 @@ struct PrivacyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("Privacidade").font(.system(size: 30, weight: .black, design: .rounded))
+                Text("Privacidade").font(.system(size: 30, weight: .black))
                 Text("Sua localização é usada para mostrar o mapa, os lagos e o clima perto de você. Para isso, coordenadas aproximadas são enviadas aos serviços de mapa (OpenFreeMap) e de clima (Open-Meteo).")
-                Text("Coleção, moedas e níveis ficam salvos no seu iPhone. Placar e conquistas são enviados ao Game Center da Apple, se você estiver conectado.")
-                Text("Compras são processadas pela Apple e validadas pelo RevenueCat, que recebe um identificador anônimo e os dados da compra.")
+                Text("Para jogar, você entra com Apple ou Google. Guardamos o identificador da conta, o e-mail, seu apelido e o progresso (coleção, moedas, itens e níveis) no servidor do jogo. Game Center recebe placares e conquistas, se você estiver conectado.")
+                Text("Na Comunidade, textos e imagens que você publica ficam visíveis a outros jogadores e são analisados por uma IA (Google, via Vercel AI Gateway) antes de aparecer. Você pode denunciar, bloquear e apagar. Proibido conteúdo sexual, violento, de ódio, bullying, golpes, links e dados pessoais.")
+                Text("Excluir a conta, em Comunidade > Conta, apaga seus dados do jogo. Suporte: rafalilisolv@icloud.com")
+                Text("Compras são processadas pela Apple e validadas pelo RevenueCat, que recebe o identificador da sua conta e os dados da compra.")
                 Button("Fechar") { dismiss() }.buttonStyle(InkButtonStyle())
             }
-            .font(.system(size: 16, weight: .medium, design: .rounded))
+            .font(.system(size: 16, weight: .medium))
             .padding(24).foregroundStyle(Theme.ink)
         }
         .background(Theme.cream.ignoresSafeArea())
@@ -179,11 +181,11 @@ struct OddsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Chances").font(.system(size: 30, weight: .black, design: .rounded))
+                Text("Chances").font(.system(size: 30, weight: .black))
                 Text("Chance de cada raridade aparecer no sorteio, com o equipamento que você está usando. Vara, linha e isca mudam estes valores.")
                 ForEach([TimeOfDay.morning, .afternoon, .sunset, .night], id: \.rawValue) { period in
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(period.title).font(.system(size: 18, weight: .heavy, design: .rounded))
+                        Text(period.title).font(.system(size: 18, weight: .heavy))
                         ForEach(odds(period), id: \.rarity.rawValue) { row in
                             HStack {
                                 Text(row.rarity.title)
@@ -196,7 +198,7 @@ struct OddsView: View {
                 Text("Chance de o peixe fugir com o equipamento atual: \(store.loadout.escape, format: .percent.precision(.fractionLength(0))). Peixes de missão podem ter prioridade em horários ou climas especiais.")
                 Button("Fechar") { dismiss() }.buttonStyle(InkButtonStyle())
             }
-            .font(.system(size: 15, weight: .medium, design: .rounded))
+            .font(.system(size: 15, weight: .medium))
             .padding(24)
             .foregroundStyle(Theme.ink)
         }

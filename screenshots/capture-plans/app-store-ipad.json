@@ -6,25 +6,26 @@
   "screenshotPrompts": [
     {
       "label": "IpadExplorar",
-      "screenDescription": "Explorar: mapa 3D com lago perto do gato, card do Lago das Nuvens com botão Pescar, sem card de localização",
+      "screenDescription": "IpadExplorar: Scope Reticle, Volume High, Lago das Nuvens, Orient To Phone, Pescar",
       "requiredLabels": [
         "Scope Reticle",
         "Volume High",
         "Lago das Nuvens",
+        "Orient To Phone",
         "Pescar"
       ],
-      "prompt": "IpadExplorar",
-      "screenshotTarget": "explore"
+      "prompt": "IpadExplorar"
     },
     {
       "label": "IpadPeixe",
-      "screenDescription": "IpadPeixe: Scope Reticle, Volume High, Dourado Real, Usa uma coroa que ele mesmo achou no fundo do lago. Só desfila no pôr do sol., Pescado no Lago das Nuvens · Manhã · Céu limpo, OK",
+      "screenDescription": "IpadPeixe: Scope Reticle, Volume High, NOVO, Épico, Dourado Real, Carrega uma coroa recuperada do fundo. Só se mostra no pôr do sol.",
       "requiredLabels": [
         "Scope Reticle",
         "Volume High",
+        "NOVO",
+        "Épico",
         "Dourado Real",
-        "Usa uma coroa que ele mesmo achou no fundo do lago. Só desfila no pôr do sol.",
-        "OK"
+        "Carrega uma coroa recuperada do fundo. Só se mostra no pôr do sol."
       ],
       "prompt": "IpadPeixe",
       "screenshotTarget": "catch"
@@ -45,14 +46,14 @@
     },
     {
       "label": "IpadLoja",
-      "screenDescription": "IpadLoja: Loja, Varas, Linhas, Iscas, Chances de cada raridade, Vara de Bambu",
+      "screenDescription": "IpadLoja: Loja do Gato, Itens comuns. Os raros ficam nas lojas locais: ande pelo mapa e procure as plaquinhas., Varas, Linhas, Iscas, Chances de cada raridade",
       "requiredLabels": [
-        "Loja",
+        "Loja do Gato",
+        "Itens comuns. Os raros ficam nas lojas locais: ande pelo mapa e procure as plaquinhas.",
         "Varas",
         "Linhas",
         "Iscas",
-        "Chances de cada raridade",
-        "Vara de Bambu"
+        "Chances de cada raridade"
       ],
       "prompt": "IpadLoja",
       "screenshotTarget": "shop"
@@ -70,6 +71,34 @@
       ],
       "prompt": "IpadMissoes",
       "screenshotTarget": "missions"
+    },
+    {
+      "label": "IpadComunidade",
+      "screenDescription": "IpadComunidade: Comunidade, Tudo, Dica, Experiência, Meme, Opções",
+      "requiredLabels": [
+        "Comunidade",
+        "Tudo",
+        "Dica",
+        "Experiência",
+        "Meme",
+        "Opções"
+      ],
+      "prompt": "IpadComunidade",
+      "screenshotTarget": "community"
+    },
+    {
+      "label": "IpadLogin",
+      "screenDescription": "IpadLogin: Water Waves, Aventura Pescador GO, Explore sua cidade, descubra espécies raras e troque estratégias com outros pescadores., Continuar com a Apple, G, Continuar com o Google, Privacidade e regras",
+      "requiredLabels": [
+        "Water Waves",
+        "Aventura Pescador GO",
+        "Explore sua cidade, descubra espécies raras e troque estratégias com outros pescadores.",
+        "Continuar com a Apple",
+        "G, Continuar com o Google",
+        "Privacidade e regras"
+      ],
+      "prompt": "IpadLogin",
+      "screenshotTarget": "login"
     }
   ]
 }

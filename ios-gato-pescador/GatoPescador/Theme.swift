@@ -14,14 +14,14 @@ extension UIColor {
 }
 
 enum Theme {
-    static let cream = Color(hex: 0xFFF6E6)
-    static let ink = Color(hex: 0x1B1B1F)
-    static let muted = Color(hex: 0x6B6470)
-    static let blue = Color(hex: 0x13A4F0)
-    static let water = Color(hex: 0x3FC6E8)
-    static let yellow = Color(hex: 0xF5C84B)
-    static let purple = Color(hex: 0xB445C4)
-    static let red = Color(hex: 0xED1C24)
+    static let cream = Color(hex: 0xF2F0EB)
+    static let ink = Color(hex: 0x14222C)
+    static let muted = Color(hex: 0x56666F)
+    static let blue = Color(hex: 0x1C6E8C)
+    static let water = Color(hex: 0x2F9DB5)
+    static let yellow = Color(hex: 0xE2A93B)
+    static let purple = Color(hex: 0x6B4A8E)
+    static let red = Color(hex: 0xB93A36)
 }
 
 struct InkCard: ViewModifier {
@@ -29,8 +29,8 @@ struct InkCard: ViewModifier {
     func body(content: Content) -> some View {
         content
             .background(RoundedRectangle(cornerRadius: radius).fill(Theme.cream))
-            .overlay(RoundedRectangle(cornerRadius: radius).stroke(Theme.ink, lineWidth: 3))
-            .background(RoundedRectangle(cornerRadius: radius).fill(Theme.ink).offset(x: 3, y: 5))
+            .overlay(RoundedRectangle(cornerRadius: radius).stroke(Theme.ink.opacity(0.14), lineWidth: 1))
+            .shadow(color: Theme.ink.opacity(0.12), radius: 10, y: 4)
     }
 }
 
@@ -43,14 +43,13 @@ struct InkButtonStyle: ButtonStyle {
     var fg: Color = .white
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 20, weight: .heavy, design: .rounded))
+            .font(.system(size: 18, weight: .semibold))
             .foregroundStyle(fg)
             .frame(maxWidth: .infinity)
             .padding(.vertical, 16)
-            .background(RoundedRectangle(cornerRadius: 22).fill(color))
-            .overlay(RoundedRectangle(cornerRadius: 22).stroke(Theme.ink, lineWidth: 3))
-            .background(RoundedRectangle(cornerRadius: 22).fill(Theme.ink).offset(y: configuration.isPressed ? 1 : 5))
-            .offset(y: configuration.isPressed ? 4 : 0)
+            .background(RoundedRectangle(cornerRadius: 14).fill(color))
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .opacity(configuration.isPressed ? 0.85 : 1)
             .animation(.snappy(duration: 0.12), value: configuration.isPressed)
             .sensoryFeedback(.impact, trigger: configuration.isPressed)
     }
